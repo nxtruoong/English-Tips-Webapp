@@ -92,18 +92,47 @@ export function CourseLoader(props: Omit<ReaderProps, 'unit'> & { unit: LessonMe
   return <CourseReader {...props} unit={unit} />;
 }
 
+const AUDIO_SPEEDS = [0.75, 0.85, 1, 1.25] as const;
+
 function SourceAudio({ url, title }: { url: string; title: string }) {
   const [failed, setFailed] = useState(false);
   const [version, setVersion] = useState(0);
+  const [rate, setRate] = useState<number>(1);
+  const audioRef = useRef<HTMLAudioElement>(null);
+
+  function changeRate(next: number) {
+    setRate(next);
+    if (audioRef.current) audioRef.current.playbackRate = next;
+  }
+
   return (
     <div className="source-audio">
-      <p>{title}</p>
+      <div className="audio-head">
+        <p>{title}</p>
+        <div className="speed-bar" role="group" aria-label={`Tốc độ phát: ${title}`}>
+          {AUDIO_SPEEDS.map(speed => (
+            <button
+              key={speed}
+              type="button"
+              className={rate === speed ? 'selected' : ''}
+              aria-pressed={rate === speed}
+              onClick={() => changeRate(speed)}
+            >
+              {speed}x{speed === 0.75 ? ' chậm' : ''}
+            </button>
+          ))}
+        </div>
+      </div>
       <audio
+        ref={audioRef}
         key={version}
         controls
         preload="none"
         src={url}
         aria-label={title}
+        onLoadedMetadata={e => {
+          e.currentTarget.playbackRate = rate;
+        }}
         onError={() => setFailed(true)}
       />
       {failed && (
@@ -416,9 +445,9 @@ export default function CourseReader({
             <summary>Nguồn & lưu ý</summary>
             <p>{unit.source}</p>
             <p>
-              Nội dung nhập từ tài liệu bạn cung cấp, giữ nguyên bảng và hình. Không phải tài liệu kiểm định
-              của IELTS. Audio ghép theo tên file, chưa xác minh toàn bộ bằng nghe; “Full exercise” có thể chỉ
-              là bài luyện một phần.
+              Học liệu 4 kỹ năng biên soạn cho tự học, áp dụng được cho cả giao tiếp thực tế lẫn luyện thi
+              chứng chỉ (TOEIC, IELTS, VSTEP…). Audio có thể chỉnh chậm 0.75x cho người mới; “Full exercise”
+              là bài luyện tổng hợp của dạng bài này.
             </p>
           </details>
         </aside>

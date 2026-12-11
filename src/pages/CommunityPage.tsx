@@ -4,6 +4,7 @@ import {
   categories,
   LIMITS,
   loadBoard,
+  offline,
   sendAction,
   timeAgo,
   type Board,
@@ -12,6 +13,7 @@ import {
   type Reply,
 } from '../community';
 import { PageTitle } from '../ui';
+import { roleLabel, type SessionUser } from '../auth';
 
 const PAGE = 20;
 
@@ -42,12 +44,21 @@ function useStored(key: string) {
 const validName = (name: string) =>
   name.trim().length >= LIMITS.nameMin && name.trim().length <= LIMITS.nameMax;
 
-function NameField({ name, setName }: { name: string; setName: (name: string) => void }) {
+function NameField({
+  name,
+  setName,
+  roleTag,
+}: {
+  name: string;
+  setName: (name: string) => void;
+  roleTag?: string;
+}) {
   const [editing, setEditing] = useState(!validName(name));
   if (!editing) {
     return (
       <p className="community-as">
         Đăng với tên <strong>{name.trim()}</strong>
+        {roleTag && <span className="role-pill">{roleTag}</span>}
         <button type="button" className="link-button" onClick={() => setEditing(true)}>
           Đổi
         </button>
@@ -69,13 +80,17 @@ function NameField({ name, setName }: { name: string; setName: (name: string) =>
   );
 }
 
-export function CommunityPage({ threadId }: { threadId?: string }) {
+export function CommunityPage({ threadId, user }: { threadId?: string; user?: SessionUser | null }) {
   const [board, setBoard] = useState<Board>({ threads: [], viewerId: '' });
   const [loading, setLoading] = useState(true);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState('');
   const [notice, setNotice] = useState('');
   const [name, setName] = useStored('hien.community.nickname');
+  useEffect(() => {
+    if (user?.displayName && !name.trim()) setName(user.displayName);
+  }, [user?.displayName, name, setName]);
+  const roleTag = user ? roleLabel(user.role) : undefined;
   const [title, setTitle] = useStored('hien.community.title');
   const [body, setBody] = useStored('hien.community.body');
   const [reply, setReply] = useStored(`hien.community.reply.${threadId || ''}`);
@@ -292,7 +307,7 @@ export function CommunityPage({ threadId }: { threadId?: string }) {
                 />
               </label>
               <div className="community-form-end">
-                <NameField name={name} setName={setName} />
+                <NameField name={name} setName={setName} roleTag={roleTag} />
                 <button className="primary" disabled={!canSend || !reply.trim()}>
                   {busy ? 'Đang gửi…' : 'Gửi'} <Send size={16} />
                 </button>
@@ -365,7 +380,7 @@ export function CommunityPage({ threadId }: { threadId?: string }) {
             />
           </label>
           <div className="community-form-end">
-            <NameField name={name} setName={setName} />
+            <NameField name={name} setName={setName} roleTag={roleTag} />
             <span className="community-actions">
               <button type="button" onClick={() => setWriting(false)}>
                 Hủy
@@ -453,6 +468,11 @@ export function CommunityPage({ threadId }: { threadId?: string }) {
         </button>
       )}
 
+      {offline && (
+        <p className="community-rules">
+          Đang dùng dữ liệu mẫu: bài bạn đăng chỉ lưu trên trình duyệt này, người khác không thấy.
+        </p>
+      )}
       <p className="community-rules">
         Bài đăng ai cũng xem được. Đừng để số điện thoại, địa chỉ hay đề thi có bản quyền. Bạn chỉ xóa được
         bài đăng từ trình duyệt này.

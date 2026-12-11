@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { ArrowLeft, ArrowRight, Bookmark, Check, ChevronRight, Download, RotateCcw } from 'lucide-react';
 import { isCorrect, score, wordCount, type Activity, type Attempt } from '../domain';
 import { download } from '../storage';
@@ -29,11 +29,13 @@ export function Workspace({
   const [reveal, setReveal] = useState(false);
   const [audioError, setAudioError] = useState(false);
   const [audioKey, setAudioKey] = useState(0);
+  const [audioRate, setAudioRate] = useState(1);
+  const audioRef = useRef<HTMLAudioElement>(null);
   const [preparing, setPreparing] = useState(false);
   const [seconds, setSeconds] = useState(60);
   const submitted = attempt.status === 'completed';
   const objective = activity.questions.length > 0;
-  const minWords = activity.part === 'Task 1' ? 150 : 250;
+  const minWords = activity.id === 'writing-bakeries' ? 150 : 250;
   const answered = activity.questions.filter(q => attempt.responses[q.id]?.trim()).length;
   useEffect(() => {
     if (!preparing || seconds <= 0) return;
@@ -98,7 +100,7 @@ export function Workspace({
             <p>
               {objective
                 ? 'Đọc lời giải, lưu câu cần ôn, rồi thử lại khi sẵn sàng.'
-                : 'Một lượt tự luyện, không phải đánh giá band. Chọn một điểm để làm tốt hơn lần sau.'}
+                : 'Một lượt tự luyện 4 kỹ năng, không phải đánh giá điểm thi. Chọn một điểm để làm tốt hơn lần sau.'}
               {attempt.revealed ? ' Bạn đã xem gợi ý hoặc bài mẫu trong lượt này.' : ''}
             </p>
           </div>
@@ -124,12 +126,33 @@ export function Workspace({
             </p>
             {activity.audio && (
               <>
+                <div className="speed-bar" role="group" aria-label="Tốc độ phát audio">
+                  <span className="speed-label">Tốc độ nghe:</span>
+                  {[0.75, 0.85, 1, 1.25].map(speed => (
+                    <button
+                      key={speed}
+                      type="button"
+                      className={audioRate === speed ? 'selected' : ''}
+                      aria-pressed={audioRate === speed}
+                      onClick={() => {
+                        setAudioRate(speed);
+                        if (audioRef.current) audioRef.current.playbackRate = speed;
+                      }}
+                    >
+                      {speed}x{speed === 0.75 ? ' chậm' : ''}
+                    </button>
+                  ))}
+                </div>
                 <audio
+                  ref={audioRef}
                   key={audioKey}
                   aria-label={`Audio bài nghe: ${activity.title}`}
                   controls
                   preload="metadata"
                   src={asset(activity.audio)}
+                  onLoadedMetadata={e => {
+                    e.currentTarget.playbackRate = audioRate;
+                  }}
                   onError={() => setAudioError(true)}
                 />
                 {audioError && (
@@ -307,7 +330,7 @@ export function Workspace({
                     </button>
                   </div>
                   <p className="small">
-                    Bộ đếm tùy chọn để luyện ý, không phải thời gian chuẩn bị của bài thi Part 1.
+                    Bộ đếm tùy chọn để luyện lên ý, không phải áp lực thời gian phòng thi.
                   </p>
                 </>
               )}

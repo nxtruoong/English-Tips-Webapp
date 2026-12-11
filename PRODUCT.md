@@ -12,7 +12,7 @@ Implemented: React, TypeScript, Vite, ordinary CSS, reusable components, and sel
 
 ## Users
 
-Primarily Vietnamese university students in technology-related majors; the owner reports the audience is mostly male. Students have basic English and are preparing for IELTS Academic. Initial positioning is approximately IELTS 4.0–5.5 toward 6.0; these values describe the intended audience, not an assessed starting level or promised outcome.
+Primarily Vietnamese university students in technology-related majors; the owner reports the audience is mostly male. Learners range from lost-foundation beginners to intermediate and advanced students practicing practical four-skill English (Listening, Speaking, Reading, Writing) usable for both real-world communication and certificate exams (TOEIC, IELTS, VSTEP, etc.).
 
 ## Product Purpose
 
@@ -20,7 +20,7 @@ Turn supplied guides into repeatable 20–30 minute study sessions: learn one te
 
 ## Positioning
 
-A focused study workspace built around the supplied curriculum, with actionable review and preserved work. The MVP is independent practice material, not an official IELTS product or a certified band assessment.
+A focused, zero-pressure English study workspace built around four-skill task types, with actionable review and preserved work. Progress indicators exist strictly to encourage learners and sustain motivation, never to penalize missed days or certify exam scores.
 
 ## Operating Context
 
@@ -28,8 +28,11 @@ Students study on mobile and desktop. Vietnamese navigation and explanations sup
 
 ## Capabilities and Constraints
 
-- Four skills: Listening, Speaking, Reading, and Writing.
-- A source-backed lesson library has 17 modules: four Listening parts, three Speaking parts, two Writing tasks, and eight Reading question-type modules.
+- Four skills: Listening, Speaking, Reading, and Writing, organized by task type rather than exam-specific part/task labels so content applies to both general proficiency and certificate preparation.
+- Optional local-first learner accounts (`#account`) with a single role (`Người học`), SHA-256 salted password hashing, per-account IndexedDB storage isolation, automatic Community display-name prefill, and frictionless guest mode.
+- Overview (`#today`) frames progress milestones as motivation without pressure and presents dedicated resource tracks for beginners/lost-foundation learners versus intensive learners.
+- Beginner Starter Kit (`#starter`): 14 Vietnamese-targeted IPA pronunciation groups with slow 0.7x Web Speech audio, 8 survival sentence frames with saved practice inputs, a 6-question untimed 5-minute warm-up quiz, a 15-word starter IPA flashcard deck, and 0.75x–1.25x audio speed controls across lessons and Listening practice.
+- A source-backed lesson library has 17 task-type modules: four Listening types, three Speaking types, two Writing types, and eight Reading question types.
 - Each module exposes theory, exercise/planning guide, small exercises, full exercises, and answer review. Source tables, figures, and audio remain available. “Full exercise” follows the source terminology and does not imply a complete mock test.
 - Lesson stages, self-marked completion, per-exercise answers, and notes save locally and enter backups. Most imported exercises use an answer notebook and the original key; six curated workspaces provide the existing structured practice controls. Do not imply that all imported tasks auto-grade.
 - A three-step start guide for first-time visitors: how the app works, choose a level, open the first suggested lesson. It can be skipped and reopened from Cẩm nang.
@@ -37,7 +40,7 @@ Students study on mobile and desktop. Vietnamese navigation and explanations sup
 - Learner-made vocabulary flashcards with a fixed 1–3–7–14–30 day schedule (remembered: up one level; forgotten: back to level 1), quick-add from lessons, a due count on Tổng quan, and five optional sample decks the learner can copy in.
 - A self-reported level (Mới bắt đầu, Trung bình, Khá) reorders suggested lessons and tips. Learners can choose directly or answer a five-question yes/no self-check that recommends a level they then confirm. It is a suggestion, never a lock or an assessment, and the self-check is not a placement test.
 - A free tools page (`#tools`) and suggestions for free speaking practice. Free options come first because most surveyed students spend nothing on learning.
-- A short note that UIT's outcome is measured in TOEIC (standard programmes, 2024 intake onward: Listening–Reading ≥ 450, Speaking–Writing ≥ 185) and that the IELTS-format lessons still train the same four skills.
+- A short note that UIT's outcome is measured in TOEIC (standard programmes, 2024 intake onward: Listening–Reading ≥ 450, Speaking–Writing ≥ 185) and that EngStudyMate's four-skill task-type lessons support both practical proficiency and certificate preparation.
 - A feedback button on every page opens the team's Google Form (link set in `src/config.ts`).
 - Automatically mark objective questions using checked, question-specific rules.
 - Speaking supports preparation, recording, playback, download, deletion, and guided self-review.
@@ -45,12 +48,12 @@ Students study on mobile and desktop. Vietnamese navigation and explanations sup
 - Use existing short Reading drills first. The owner will add deeper exercise sets later.
 - Preserve unfinished work, saved mistakes, and attempts.
 - Reveal answers and models after an attempt or explicit request.
-- Defer accounts, payments, social features, AI conversation, automated band scoring, complex adaptive learning, and university eligibility checking.
+- Defer cloud sync, multi-role admin/teacher accounts, payments, private messaging, AI conversation, automated exam scoring, complex adaptive learning, and university eligibility checking. Local-first learner accounts (`Người học`) and a community board are in scope.
 - Preserve original source files during conversion. Check provenance and content accuracy before publication.
 
 ## Brand Commitments
 
-The owner rejected the campus-journal aesthetic. The replacement is a practical technical field-manual interface. Its colours are violet (primary, chosen by the owner) and gold (secondary highlight): deep violet navigation, white workspaces, violet actions, sparing gold highlights, clear sans-serif typography, direct interface copy, and useful study information. Avoid botanical decoration, literary styling, motivational slogans, and decorative code. Audience relevance comes through task clarity, not gender stereotypes. See `DESIGN.md` for implementation tokens. Hiên remains a provisional working name.
+The owner rejected the campus-journal aesthetic. The replacement is a practical technical field-manual interface. Its colours are violet (primary, chosen by the owner) and gold (secondary highlight): deep violet navigation, white workspaces, violet actions, sparing gold highlights, clear sans-serif typography, direct interface copy, and useful study information. Avoid botanical decoration, literary styling, motivational slogans, and decorative code. Audience relevance comes through task clarity, not gender stereotypes. See `DESIGN.md` for implementation tokens. The product name is EngStudyMate.
 
 ## Evidence on Hand
 

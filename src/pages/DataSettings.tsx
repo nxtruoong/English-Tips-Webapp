@@ -6,19 +6,24 @@ import { PageTitle } from '../ui';
 import { LevelPicker, LevelQuiz } from './LevelPanel';
 import type { Level } from '../content/levels';
 import { goalOptions, minutesPerStep } from '../streak';
+import { roleLabel, type SessionUser } from '../auth';
 
 export function DataSettings({
   data,
+  user,
   onImport,
   onClear,
   setLevel,
   setGoal,
+  go,
 }: {
   data: StudyData;
+  user?: SessionUser | null;
   setLevel: (level: Level) => void;
   setGoal: (goal: number) => void;
   onImport: (data: StudyData) => void;
   onClear: () => void;
+  go: (destination: string) => void;
 }) {
   const [message, setMessage] = useState('');
   const [quiz, setQuiz] = useState(false);
@@ -46,9 +51,9 @@ export function DataSettings({
         new Blob([JSON.stringify({ ...data, attempts })], { type: 'application/json' }),
         `hien-backup-${new Date().toISOString().slice(0, 10)}.json`,
       );
-      setMessage('Đã tạo tệp sao lưu, gồm cả bản ghi âm. Giữ tệp ở nơi riêng tư.');
+      setMessage('Đã tải tệp sao lưu (có cả bản ghi âm).');
     } catch {
-      setMessage('Chưa xuất được dữ liệu. Hãy thử lại.');
+      setMessage('Chưa xuất được. Thử lại nhé.');
     } finally {
       setBusy(false);
     }
@@ -83,7 +88,7 @@ export function DataSettings({
       )
         return;
       onImport(validated);
-      setMessage('Đã đọc tệp. Kiểm tra trạng thái lưu ở thanh điều hướng trước khi rời trang.');
+      setMessage('Đã nhập xong. Đợi thanh bên báo “Đã lưu” rồi hãy đóng trang.');
     } catch (error) {
       setMessage(error instanceof Error ? error.message : 'Không đọc được tệp.');
     } finally {
@@ -126,8 +131,18 @@ export function DataSettings({
         <Settings2 size={30} strokeWidth={1.2} />
         <h2>Sao lưu & khôi phục</h2>
         <p>
-          Hiên chưa có tài khoản hay đồng bộ. Xóa dữ liệu trình duyệt có thể làm mất bài. Xuất tệp định kỳ để
-          sao lưu hoặc chuyển sang thiết bị khác.
+          Hồ sơ đang mở:{' '}
+          <strong>
+            {user ? `${user.displayName} (@${user.username} · ${roleLabel(user.role)})` : 'Chế độ Khách'}
+          </strong>
+          .{' '}
+          <button type="button" className="text-button" onClick={() => go('account')}>
+            {user ? 'Quản lý tài khoản' : 'Đăng nhập / tạo tài khoản'}
+          </button>
+        </p>
+        <p>
+          Tài khoản và tiến độ hiện lưu cục bộ trên trình duyệt của thiết bị này (chưa đồng bộ đám mây). Xóa
+          dữ liệu trình duyệt có thể làm mất bài. Xuất tệp định kỳ để sao lưu hoặc chuyển sang thiết bị khác.
         </p>
         <p>
           {data.attempts.length} lượt học · {data.saved.length} câu đã lưu ·{' '}
@@ -162,14 +177,16 @@ export function DataSettings({
           <h3>Xóa dữ liệu trên thiết bị này</h3>
           <p>
             Thao tác xóa toàn bộ lượt học, bản nháp, câu đã lưu, bản ghi âm, thẻ từ vựng và lịch sử ngày học
-            trong Hiên.
+            trong EngStudyMate.
           </p>
           <button
             disabled={busy}
             onClick={() => {
-              if (confirm('Xóa toàn bộ dữ liệu Hiên trên thiết bị này? Thao tác không thể hoàn tác.')) {
+              if (
+                confirm('Xóa toàn bộ dữ liệu EngStudyMate trên thiết bị này? Thao tác không thể hoàn tác.')
+              ) {
                 onClear();
-                setMessage('Đã yêu cầu xóa. Kiểm tra trạng thái lưu trước khi rời trang.');
+                setMessage('Đã xóa. Đợi thanh bên báo “Đã lưu” rồi hãy đóng trang.');
               }
             }}
           >
