@@ -19,8 +19,31 @@ const c = (word: string, meaning: string, example: string): CardInput => ({ word
 
 export const sampleDecks: SampleDeck[] = [
   {
+    id: 'foundation-survival',
+    title: 'Khởi động cho người mất gốc',
+    description: '15 từ giao tiếp cốt lõi kèm phiên âm IPA ở mặt sau, dùng ngay trong sinh hoạt và học tập.',
+    levels: ['beginner'],
+    cards: [
+      c('introduce', '/ˌɪn.trəˈdjuːs/ — giới thiệu', 'Let me introduce myself. I am a student.'),
+      c('schedule', '/ˈʃedʒ.uːl/ — lịch trình, thời khóa biểu', 'My class schedule starts at 7:30 a.m.'),
+      c('understand', '/ˌʌn.dəˈstænd/ — hiểu', 'Sorry, I do not understand this word yet.'),
+      c('repeat', '/rɪˈpiːt/ — nhắc lại, lặp lại', 'Could you repeat that slowly, please?'),
+      c('practice', '/ˈpræk.tɪs/ — luyện tập', 'I practice English for ten minutes every day.'),
+      c('improve', '/ɪmˈpruːv/ — cải thiện', 'Reading short stories helps me improve my vocabulary.'),
+      c('pronounce', '/prəˈnaʊns/ — phát âm', 'How do you pronounce this English word?'),
+      c('meaning', '/ˈmiː.nɪŋ/ — ý nghĩa', 'I look up the meaning and one short example.'),
+      c('mistake', '/mɪˈsteɪk/ — lỗi sai', 'Making a mistake is normal when learning a language.'),
+      c('confident', '/ˈkɒn.fɪ.dənt/ — tự tin', 'Short daily speaking helps me feel more confident.'),
+      c('habit', '/ˈhæb.ɪt/ — thói quen', 'A small habit is easier to keep than a heavy plan.'),
+      c('goal', '/ɡəʊl/ — mục tiêu', 'My goal today is to learn five new words.'),
+      c('review', '/rɪˈvjuː/ — ôn lại', 'I review my flashcards on the bus home.'),
+      c('simple', '/ˈsɪm.pəl/ — đơn giản', 'Start with simple sentences before long paragraphs.'),
+      c('helpful', '/ˈhelp.fəl/ — hữu ích', 'Slow audio is very helpful for beginners.'),
+    ],
+  },
+  {
     id: 'speaking-everyday',
-    title: 'Giao tiếp hằng ngày & Speaking Part 1',
+    title: 'Giao tiếp hằng ngày & Hỏi đáp cơ bản',
     description: 'Từ và cụm từ để nói về bản thân, thói quen, sở thích.',
     levels: ['beginner', 'intermediate'],
     cards: [
@@ -65,7 +88,7 @@ export const sampleDecks: SampleDeck[] = [
   {
     id: 'academic-core',
     title: 'Từ học thuật thường gặp',
-    description: 'Từ xuất hiện nhiều trong bài đọc và bài viết IELTS, TOEIC.',
+    description: 'Từ xuất hiện nhiều trong bài đọc, bài viết học thuật và đề thi chứng chỉ.',
     levels: ['intermediate'],
     cards: [
       c(
@@ -91,7 +114,7 @@ export const sampleDecks: SampleDeck[] = [
   },
   {
     id: 'writing-charts',
-    title: 'Mô tả biểu đồ (Writing Task 1)',
+    title: 'Mô tả biểu đồ & số liệu',
     description: 'Động từ, trạng từ và cụm từ để tả xu hướng và so sánh số liệu.',
     levels: ['advanced', 'intermediate'],
     cards: [

@@ -18,7 +18,10 @@ export function CoursesPage({
   const shown = lessons.filter(lesson => filter === 'all' || lesson.skill === filter);
   return (
     <>
-      <PageTitle title="Bài học theo lộ trình" />
+      <PageTitle
+        title="Bài học theo dạng bài (4 kỹ năng)"
+        description="17 dạng bài Nghe – Nói – Đọc – Viết áp dụng chung cho cả học kỹ năng thực tế lẫn ôn thi chứng chỉ. Mỗi bài gồm 5 bước, mở tự do theo nhịp của bạn."
+      />
       <div className="pill-tabs" role="group" aria-label="Lọc bài học">
         {(['all', ...skills] as const).map(skill => (
           <button

@@ -91,7 +91,8 @@ function AiPrompts({ level }: { level: Level }) {
       </h2>
       <p className="ai-prompt-intro">
         Sao chép câu lệnh, dán vào ChatGPT hoặc Claude (bản miễn phí, bật chế độ giọng nói nếu có) rồi trả lời
-        bằng lời. AI có thể nhận xét sai, nên tự kiểm tra lại; AI không chấm band IELTS.
+        bằng lời. AI có thể nhận xét sai, nên tự kiểm tra lại; kết quả chỉ để tham khảo luyện tập, không thay
+        thế điểm thi chứng chỉ.
       </p>
       <div className="ai-prompt-grid">
         {aiPrompts[level].map(p => (

@@ -1,4 +1,14 @@
-import { ArrowRight, Timer, WalletCards } from 'lucide-react';
+import {
+  ArrowRight,
+  BookOpenText,
+  Flame,
+  HeartHandshake,
+  LogIn,
+  Sprout,
+  Timer,
+  UserCheck,
+  WalletCards,
+} from 'lucide-react';
 import { skills } from '../content/activities';
 import {
   lessonIndex as lessons,
@@ -8,6 +18,7 @@ import {
   type LessonStage,
 } from '../curriculum';
 import type { Activity, Attempt, Skill, StudyData } from '../domain';
+import { roleLabel, type SessionUser } from '../auth';
 import { dayKey } from '../streak';
 import { StudyStrip } from './StudyStrip';
 import { dueCards } from '../flashcards';
@@ -34,6 +45,7 @@ function lastWeek(attempts: Attempt[], today: Date) {
 
 export function TodayPage({
   data,
+  user,
   today,
   pending,
   next,
@@ -45,6 +57,7 @@ export function TodayPage({
   setLevel,
 }: {
   data: StudyData;
+  user?: SessionUser | null;
   today: Date;
   pending?: Attempt;
   next: Activity;
@@ -67,6 +80,8 @@ export function TodayPage({
   const weekMax = Math.max(1, ...week.map(d => d.count));
   const weekTotal = week.reduce((n, d) => n + d.count, 0);
   const dueCount = dueCards(data.cards, dayKey(today)).length;
+  const isBeginner = data.level === 'beginner';
+  const isIntensive = data.level === 'intermediate' || data.level === 'advanced';
 
   const links = [
     {
@@ -93,6 +108,26 @@ export function TodayPage({
       <header className="daily-heading">
         <div>
           <h1>Tổng quan học tập</h1>
+          <p className="daily-sub">
+            {user ? (
+              <>
+                <UserCheck size={15} aria-hidden="true" />
+                <span>
+                  Xin chào <strong>{user.displayName}</strong> · Vai trò: {roleLabel(user.role)}
+                </span>
+                <button type="button" className="text-button" onClick={() => go('account')}>
+                  Hồ sơ
+                </button>
+              </>
+            ) : (
+              <>
+                <span>Học tự do ở chế độ Khách · không bắt buộc đăng nhập</span>
+                <button type="button" className="text-button" onClick={() => go('account')}>
+                  <LogIn size={14} aria-hidden="true" /> Đăng nhập (Người học)
+                </button>
+              </>
+            )}
+          </p>
         </div>
         <span className="date">
           {new Intl.DateTimeFormat('vi-VN', {
@@ -103,6 +138,14 @@ export function TodayPage({
           }).format(today)}
         </span>
       </header>
+
+      <p className="calm-banner" role="note">
+        <HeartHandshake size={18} aria-hidden="true" />
+        <span>
+          <strong>Học không áp lực:</strong> chuỗi ngày học, mục tiêu ngày và thanh tiến độ chỉ để ghi nhận nỗ
+          lực và tạo động lực — nghỉ một hôm không bị phạt và không khóa bài học.
+        </span>
+      </p>
 
       {!data.level && <LevelPanel data={data} setLevel={setLevel} openLesson={openLesson} />}
 
@@ -166,9 +209,147 @@ export function TodayPage({
         </StudyStrip>
       </div>
 
+      <section className="tracks-section" aria-labelledby="tracks-title">
+        <div className="tracks-head">
+          <div>
+            <h2 id="tracks-title">Tài nguyên web theo nhu cầu học</h2>
+            <p>
+              4 kỹ năng Nghe – Nói – Đọc – Viết trên EngStudyMate dùng được cho cả học giao tiếp lẫn ôn thi
+              chứng chỉ. Chọn lối vào phù hợp với thời gian và nền tảng của bạn.
+            </p>
+          </div>
+        </div>
+        <div className="tracks-grid">
+          <article className={isBeginner ? 'panel track-card highlighted' : 'panel track-card'}>
+            <div className="track-head">
+              <span className="track-icon beginner" aria-hidden="true">
+                <Sprout size={20} strokeWidth={1.7} />
+              </span>
+              <div>
+                <h3>Người mới học hoặc mất gốc</h3>
+                <p>Nhịp nhẹ 10–15 phút/ngày, gỡ gốc phát âm và mẫu câu trước.</p>
+              </div>
+              {isBeginner && <span className="track-badge">Phù hợp bạn</span>}
+            </div>
+            <ul className="track-list">
+              <li>
+                <button type="button" className="track-link" onClick={() => go('starter')}>
+                  <span>
+                    <strong>Góc khởi động mất gốc</strong>
+                    <small>Bảng phiên âm IPA có phát âm chậm, 8 mẫu câu sống còn & quiz 5 phút</small>
+                  </span>
+                  <ArrowRight size={15} aria-hidden="true" />
+                </button>
+              </li>
+              <li>
+                <button type="button" className="track-link" onClick={() => go('cards')}>
+                  <span>
+                    <strong>Bộ thẻ khởi động (15 từ cốt lõi)</strong>
+                    <small>Kèm phiên âm IPA và nút đọc chậm 0.7x, ôn 5 từ/ngày</small>
+                  </span>
+                  <ArrowRight size={15} aria-hidden="true" />
+                </button>
+              </li>
+              <li>
+                <button type="button" className="track-link" onClick={() => openLesson(lessons[0])}>
+                  <span>
+                    <strong>Dạng bài dễ nhập môn</strong>
+                    <small>Nghe hội thoại đời sống (có chỉnh 0.75x) và Nói hỏi đáp ngắn</small>
+                  </span>
+                  <ArrowRight size={15} aria-hidden="true" />
+                </button>
+              </li>
+              <li>
+                <button type="button" className="track-link" onClick={() => go('methods')}>
+                  <span>
+                    <strong>Cẩm nang ít thời gian & ngại nói</strong>
+                    <small>Lộ trình 20 phút và câu lệnh luyện nói chậm với AI</small>
+                  </span>
+                  <ArrowRight size={15} aria-hidden="true" />
+                </button>
+              </li>
+            </ul>
+            <div className="track-actions">
+              <button className="primary" onClick={() => go('starter')}>
+                Mở Góc khởi động <ArrowRight size={16} />
+              </button>
+              {!isBeginner && (
+                <button className="text-button" onClick={() => setLevel('beginner')}>
+                  Đặt gợi ý mức Mới bắt đầu
+                </button>
+              )}
+            </div>
+          </article>
+
+          <article className={isIntensive ? 'panel track-card highlighted' : 'panel track-card'}>
+            <div className="track-head">
+              <span className="track-icon intensive" aria-hidden="true">
+                <Flame size={20} strokeWidth={1.7} />
+              </span>
+              <div>
+                <h3>Người muốn học nhiều & luyện sâu</h3>
+                <p>Đi trọn 17 dạng bài 4 kỹ năng, thực hành và sửa lỗi có hệ thống.</p>
+              </div>
+              {isIntensive && <span className="track-badge">Phù hợp bạn</span>}
+            </div>
+            <ul className="track-list">
+              <li>
+                <button type="button" className="track-link" onClick={() => go('courses')}>
+                  <span>
+                    <strong>17 dạng bài 4 kỹ năng (đủ 5 bước)</strong>
+                    <small>Lý thuyết → Hướng dẫn → Bài nhỏ → Bài đầy đủ → Đáp án</small>
+                  </span>
+                  <ArrowRight size={15} aria-hidden="true" />
+                </button>
+              </li>
+              <li>
+                <button type="button" className="track-link" onClick={() => go('practice')}>
+                  <span>
+                    <strong>6 không gian luyện tập chuyên sâu</strong>
+                    <small>Chấm đáp án khách quan, ghi âm Nói, lưu nhiều bản nháp Viết</small>
+                  </span>
+                  <ArrowRight size={15} aria-hidden="true" />
+                </button>
+              </li>
+              <li>
+                <button type="button" className="track-link" onClick={() => go('review')}>
+                  <span>
+                    <strong>Ôn câu sai & kho từ học thuật / CNTT</strong>
+                    <small>Lặp lại ngắt quãng 1–3–7–14–30 ngày và lịch sử luyện tập</small>
+                  </span>
+                  <ArrowRight size={15} aria-hidden="true" />
+                </button>
+              </li>
+              <li>
+                <button type="button" className="track-link" onClick={() => go('community')}>
+                  <span>
+                    <strong>Cộng đồng, công cụ miễn phí & chuẩn đầu ra</strong>
+                    <small>Tìm bạn luyện nói, đề TOEIC/chứng chỉ miễn phí và bảng quy đổi</small>
+                  </span>
+                  <ArrowRight size={15} aria-hidden="true" />
+                </button>
+              </li>
+            </ul>
+            <div className="track-actions">
+              <button className="primary" onClick={() => go('courses')}>
+                <BookOpenText size={16} /> Vào 17 dạng bài
+              </button>
+              <button className="text-button" onClick={() => go('practice')}>
+                Mở Luyện tập <ArrowRight size={15} />
+              </button>
+            </div>
+          </article>
+        </div>
+      </section>
+
       <section className="roadmap" aria-labelledby="roadmap-title">
         <div className="roadmap-head">
-          <h2 id="roadmap-title">Lộ trình</h2>
+          <div>
+            <h2 id="roadmap-title">Lộ trình 4 kỹ năng</h2>
+            <p className="roadmap-sub">
+              Mốc tiến độ để bạn nhìn lại chặng đường đã đi và thêm động lực — chọn bất kỳ ô nào để mở bài.
+            </p>
+          </div>
           <span>
             <strong>{doneStages}</strong> / {lessons.length * 5} bước đã xong
           </span>

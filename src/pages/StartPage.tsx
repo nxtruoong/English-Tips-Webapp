@@ -101,7 +101,8 @@ export function StartPage({
             Chào mừng đến với EngStudyMate
           </h1>
           <p className="start-lead">
-            Luyện tiếng Anh theo 4 kỹ năng, miễn phí, bài làm lưu ngay trên máy bạn.
+            Tự học 4 kỹ năng tiếng Anh miễn phí, dùng được cho cả giao tiếp lẫn ôn thi chứng chỉ. Web không
+            tạo áp lực — các mốc tiến độ chỉ để bạn thêm động lực.
           </p>
           <ol className="start-howto">
             {howTo.map(({ Icon, title, text }, i) => (
@@ -117,6 +118,7 @@ export function StartPage({
             <button className="primary" onClick={() => show(1)}>
               Bắt đầu <ArrowRight size={18} />
             </button>
+            <button onClick={() => finish(() => go('starter'))}>Mất gốc? Vào Góc khởi động</button>
             <button className="text-button" onClick={() => finish(() => go('today'))}>
               Bỏ qua, vào Tổng quan
             </button>

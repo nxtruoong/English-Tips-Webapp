@@ -98,7 +98,7 @@ export const plans: Record<Level, Partial<Record<TimeBudget, Step[]>> & { any?: 
       },
       {
         title: 'Học từ đồng nghĩa (paraphrase)',
-        text: 'Đề IELTS thường diễn đạt lại ý trong bài. Tra từ đồng nghĩa cho các từ khóa bạn gặp.',
+        text: 'Bài đọc và bài nghe học thuật hoặc đề thi chứng chỉ thường diễn đạt lại ý. Tra từ đồng nghĩa cho các từ khóa bạn gặp.',
         tools: ['Thesaurus'],
       },
       {
@@ -202,24 +202,24 @@ export const aiPrompts: Record<Level, AiPrompt[]> = {
   ],
   intermediate: [
     {
-      title: 'IELTS Speaking Part 1',
+      title: 'Hỏi đáp chủ đề quen thuộc (Short Q&A)',
       use: 'Luyện trả lời ngắn có lý do và ví dụ.',
       prompt:
-        'Act as an IELTS Speaking examiner. Ask me Part 1 questions one at a time on familiar topics (study, hometown, technology, free time). After each answer, give brief feedback on fluency and vocabulary, and suggest one more natural phrase I could have used. Do not give a band score.',
+        'Act as a friendly English speaking coach. Ask me short Q&A questions one at a time on familiar topics (study, hometown, technology, free time). After each answer, give brief feedback on fluency and vocabulary, and suggest one more natural phrase I could have used.',
     },
     {
-      title: 'IELTS Speaking Part 2',
-      use: 'Nói liền 1–2 phút theo cue card.',
+      title: 'Trình bày chủ đề ngắn 1–2 phút (Storytelling)',
+      use: 'Nói liền 1–2 phút theo khung gợi ý.',
       prompt:
-        'Give me an IELTS Speaking Part 2 cue card. Wait while I prepare for one minute and then speak. After my answer, list what I covered, what I missed from the cue card, and three expressions that would make my answer more natural. Do not give a band score.',
+        'Give me a 1–2 minute English speaking topic with 3–4 guiding bullet points. Wait while I prepare for one minute and then speak. After my answer, list what I covered, what I missed, and three expressions that would make my answer more natural.',
     },
   ],
   advanced: [
     {
-      title: 'IELTS Speaking Part 3',
+      title: 'Thảo luận & bày tỏ quan điểm (Discussion)',
       use: 'Thảo luận ý kiến, so sánh, đưa ví dụ.',
       prompt:
-        'Act as an IELTS Speaking examiner for Part 3. Ask me one abstract discussion question at a time about education, technology or work. Push back on my opinion with a follow-up question. After each turn, point out one place where I could be more precise and give a more academic way to say it. Do not give a band score.',
+        'Act as an English speaking coach for discussion topics. Ask me one open-ended question at a time about education, technology or work. Push back on my opinion with a follow-up question. After each turn, point out one place where I could be more precise and give a more natural academic way to say it.',
     },
     {
       title: 'Phỏng vấn thực tập (STAR)',

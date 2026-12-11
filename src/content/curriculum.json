@@ -1,10 +1,10 @@
 [
   {
     "id": "listening-1",
-    "title": "Social Dialogue",
+    "title": "Hội thoại đời sống & điền biểu mẫu (Social Dialogue)",
     "skill": "Listening",
-    "part": "Part 1",
-    "source": "Listening/IELTS_Listening_Complete_Master_4_Parts_Updated.docx",
+    "part": "Dạng 1 · Nghe hội thoại",
+    "source": "Học liệu kỹ năng Nghe · Dạng 1 · Nghe hội thoại",
     "stages": {
       "theory": [
         {
@@ -1050,10 +1050,10 @@
   },
   {
     "id": "listening-2",
-    "title": "Social Monologue & Map Labelling",
+    "title": "Độc thoại thông tin & bản đồ (Monologue & Map)",
     "skill": "Listening",
-    "part": "Part 2",
-    "source": "Listening/IELTS_Listening_Complete_Master_4_Parts_Updated.docx",
+    "part": "Dạng 2 · Nghe độc thoại",
+    "source": "Học liệu kỹ năng Nghe · Dạng 2 · Nghe độc thoại",
     "stages": {
       "theory": [
         {
@@ -2097,10 +2097,10 @@
   },
   {
     "id": "listening-3",
-    "title": "Academic Discussion",
+    "title": "Thảo luận học thuật & trắc nghiệm (Discussion)",
     "skill": "Listening",
-    "part": "Part 3",
-    "source": "Listening/IELTS_Listening_Complete_Master_4_Parts_Updated.docx",
+    "part": "Dạng 3 · Nghe thảo luận",
+    "source": "Học liệu kỹ năng Nghe · Dạng 3 · Nghe thảo luận",
     "stages": {
       "theory": [
         {
@@ -3139,10 +3139,10 @@
   },
   {
     "id": "listening-4",
-    "title": "Academic Lecture",
+    "title": "Bài giảng ngắn & điền ghi chú (Lecture & Notes)",
     "skill": "Listening",
-    "part": "Part 4",
-    "source": "Listening/IELTS_Listening_Complete_Master_4_Parts_Updated.docx",
+    "part": "Dạng 4 · Nghe bài giảng",
+    "source": "Học liệu kỹ năng Nghe · Dạng 4 · Nghe bài giảng",
     "stages": {
       "theory": [
         {
@@ -4093,10 +4093,10 @@
   },
   {
     "id": "speaking-1",
-    "title": "Speaking Part 1",
+    "title": "Hỏi đáp chủ đề quen thuộc (Short Q&A)",
     "skill": "Speaking",
-    "part": "Part 1",
-    "source": "Speaking/IELTS_Speaking_Part_1.docx",
+    "part": "Dạng 1 · Hỏi đáp ngắn",
+    "source": "Học liệu kỹ năng Nói · Dạng 1 · Hỏi đáp ngắn",
     "stages": {
       "theory": [
         {
@@ -7495,10 +7495,10 @@
   },
   {
     "id": "speaking-2",
-    "title": "Speaking Part 2",
+    "title": "Trình bày ngắn 1–2 phút theo gợi ý (Storytelling)",
     "skill": "Speaking",
-    "part": "Part 2",
-    "source": "Speaking/IELTS_Speaking_Part_2.docx",
+    "part": "Dạng 2 · Trình bày chủ đề",
+    "source": "Học liệu kỹ năng Nói · Dạng 2 · Trình bày chủ đề",
     "stages": {
       "theory": [
         {
@@ -10384,10 +10384,10 @@
   },
   {
     "id": "speaking-3",
-    "title": "Speaking Part 3",
+    "title": "Mở rộng ý & trao đổi quan điểm (Discussion)",
     "skill": "Speaking",
-    "part": "Part 3",
-    "source": "Speaking/IELTS_Speaking_Part_3.docx",
+    "part": "Dạng 3 · Thảo luận quan điểm",
+    "source": "Học liệu kỹ năng Nói · Dạng 3 · Thảo luận quan điểm",
     "stages": {
       "theory": [
         {
@@ -13759,10 +13759,10 @@
   },
   {
     "id": "writing-1",
-    "title": "Writing Task 1",
+    "title": "Mô tả biểu đồ, bảng & xu hướng (Data Description)",
     "skill": "Writing",
-    "part": "Task 1",
-    "source": "Writing/IELTS_Writing_Task_1_No_Vertical_Lines.docx",
+    "part": "Dạng 1 · Mô tả số liệu",
+    "source": "Học liệu kỹ năng Viết · Dạng 1 · Mô tả số liệu",
     "stages": {
       "theory": [
         {
@@ -20648,10 +20648,10 @@
   },
   {
     "id": "writing-2",
-    "title": "Writing Task 2",
+    "title": "Viết đoạn & bài luận trình bày quan điểm (Essay)",
     "skill": "Writing",
-    "part": "Task 2",
-    "source": "Writing/IELTS_Writing_Task_2_No_Vertical_Lines.docx",
+    "part": "Dạng 2 · Viết luận",
+    "source": "Học liệu kỹ năng Viết · Dạng 2 · Viết luận",
     "stages": {
       "theory": [
         {
@@ -27372,8 +27372,8 @@
     "id": "reading-1",
     "title": "True / False / Not Given",
     "skill": "Reading",
-    "part": "Question type 1",
-    "source": "Reading/IELTS_READING.docx",
+    "part": "Dạng 1",
+    "source": "Học liệu kỹ năng Đọc · Dạng 1",
     "stages": {
       "theory": [
         {
@@ -27725,8 +27725,8 @@
     "id": "reading-2",
     "title": "Yes / No / Not Given",
     "skill": "Reading",
-    "part": "Question type 2",
-    "source": "Reading/IELTS_READING.docx",
+    "part": "Dạng 2",
+    "source": "Học liệu kỹ năng Đọc · Dạng 2",
     "stages": {
       "theory": [
         {
@@ -28075,8 +28075,8 @@
     "id": "reading-3",
     "title": "Matching Headings",
     "skill": "Reading",
-    "part": "Question type 3",
-    "source": "Reading/IELTS_READING.docx",
+    "part": "Dạng 3",
+    "source": "Học liệu kỹ năng Đọc · Dạng 3",
     "stages": {
       "theory": [
         {
@@ -28415,8 +28415,8 @@
     "id": "reading-4",
     "title": "Matching Information / Matching Features",
     "skill": "Reading",
-    "part": "Question type 4",
-    "source": "Reading/IELTS_READING.docx",
+    "part": "Dạng 4",
+    "source": "Học liệu kỹ năng Đọc · Dạng 4",
     "stages": {
       "theory": [
         {
@@ -28813,8 +28813,8 @@
     "id": "reading-5",
     "title": "Multiple Choice",
     "skill": "Reading",
-    "part": "Question type 5",
-    "source": "Reading/IELTS_READING.docx",
+    "part": "Dạng 5",
+    "source": "Học liệu kỹ năng Đọc · Dạng 5",
     "stages": {
       "theory": [
         {
@@ -29148,8 +29148,8 @@
     "id": "reading-6",
     "title": "Completion: Sentences, Summaries, Notes, Tables and Flow-charts",
     "skill": "Reading",
-    "part": "Question type 6",
-    "source": "Reading/IELTS_READING.docx",
+    "part": "Dạng 6",
+    "source": "Học liệu kỹ năng Đọc · Dạng 6",
     "stages": {
       "theory": [
         {
@@ -29583,8 +29583,8 @@
     "id": "reading-7",
     "title": "Matching Sentence Endings",
     "skill": "Reading",
-    "part": "Question type 7",
-    "source": "Reading/IELTS_READING.docx",
+    "part": "Dạng 7",
+    "source": "Học liệu kỹ năng Đọc · Dạng 7",
     "stages": {
       "theory": [
         {
@@ -29923,8 +29923,8 @@
     "id": "reading-8",
     "title": "Short-answer Questions / Diagram Label Completion",
     "skill": "Reading",
-    "part": "Question type 8",
-    "source": "Reading/IELTS_READING.docx",
+    "part": "Dạng 8",
+    "source": "Học liệu kỹ năng Đọc · Dạng 8",
     "stages": {
       "theory": [
         {

@@ -25,7 +25,11 @@ export function StudyStrip({
         <div>
           <span className="strip-label">Chuỗi ngày học</span>
           <strong className="strip-value">{streak} ngày</strong>
-          {best > streak && <small>Dài nhất: {best} ngày</small>}
+          <small>
+            {best > streak
+              ? `Dài nhất: ${best} ngày · tạo động lực, không phạt`
+              : 'Chỉ để tạo động lực · nghỉ không phạt'}
+          </small>
         </div>
       </div>
       <div className={met ? 'strip-cell goal met' : 'strip-cell goal'}>

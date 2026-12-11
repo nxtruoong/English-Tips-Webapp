@@ -6,19 +6,24 @@ import { PageTitle } from '../ui';
 import { LevelPicker, LevelQuiz } from './LevelPanel';
 import type { Level } from '../content/levels';
 import { goalOptions, minutesPerStep } from '../streak';
+import { roleLabel, type SessionUser } from '../auth';
 
 export function DataSettings({
   data,
+  user,
   onImport,
   onClear,
   setLevel,
   setGoal,
+  go,
 }: {
   data: StudyData;
+  user?: SessionUser | null;
   setLevel: (level: Level) => void;
   setGoal: (goal: number) => void;
   onImport: (data: StudyData) => void;
   onClear: () => void;
+  go: (destination: string) => void;
 }) {
   const [message, setMessage] = useState('');
   const [quiz, setQuiz] = useState(false);
@@ -126,8 +131,18 @@ export function DataSettings({
         <Settings2 size={30} strokeWidth={1.2} />
         <h2>Sao lưu & khôi phục</h2>
         <p>
-          EngStudyMate chưa có tài khoản hay đồng bộ. Xóa dữ liệu trình duyệt có thể làm mất bài. Xuất tệp
-          định kỳ để sao lưu hoặc chuyển sang thiết bị khác.
+          Hồ sơ đang mở:{' '}
+          <strong>
+            {user ? `${user.displayName} (@${user.username} · ${roleLabel(user.role)})` : 'Chế độ Khách'}
+          </strong>
+          .{' '}
+          <button type="button" className="text-button" onClick={() => go('account')}>
+            {user ? 'Quản lý tài khoản' : 'Đăng nhập / tạo tài khoản'}
+          </button>
+        </p>
+        <p>
+          Tài khoản và tiến độ hiện lưu cục bộ trên trình duyệt của thiết bị này (chưa đồng bộ đám mây). Xóa
+          dữ liệu trình duyệt có thể làm mất bài. Xuất tệp định kỳ để sao lưu hoặc chuyển sang thiết bị khác.
         </p>
         <p>
           {data.attempts.length} lượt học · {data.saved.length} câu đã lưu ·{' '}
