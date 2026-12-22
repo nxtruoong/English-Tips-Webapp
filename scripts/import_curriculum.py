@@ -69,13 +69,31 @@ def add_audio(unit, stage, file, prefix):
     unit['stages'][stage].append({'id': unit['id']+'-'+stage+'-'+file.stem, 'kind': 'audio', 'url': '/media/curriculum/'+name, 'text': file.name})
     assets.append({'path': name, 'source': file.relative_to(ROOT).as_posix(), 'sha256': hashlib.sha256(file.read_bytes()).hexdigest()})
 
+LISTENING_META = [
+    ('Hội thoại đời sống & điền biểu mẫu (Social Dialogue)', 'Dạng 1 · Nghe hội thoại'),
+    ('Độc thoại thông tin & bản đồ (Monologue & Map)', 'Dạng 2 · Nghe độc thoại'),
+    ('Thảo luận học thuật & trắc nghiệm (Discussion)', 'Dạng 3 · Nghe thảo luận'),
+    ('Bài giảng ngắn & điền ghi chú (Lecture & Notes)', 'Dạng 4 · Nghe bài giảng'),
+]
+SPEAKING_META = {
+    1: ('Hỏi đáp chủ đề quen thuộc (Short Q&A)', 'Dạng 1 · Hỏi đáp ngắn'),
+    2: ('Trình bày ngắn 1–2 phút theo gợi ý (Storytelling)', 'Dạng 2 · Trình bày chủ đề'),
+    3: ('Mở rộng ý & trao đổi quan điểm (Discussion)', 'Dạng 3 · Thảo luận quan điểm'),
+}
+WRITING_META = {
+    1: ('Mô tả biểu đồ, bảng & xu hướng (Data Description)', 'Dạng 1 · Mô tả số liệu'),
+    2: ('Viết đoạn & bài luận trình bày quan điểm (Essay)', 'Dạng 2 · Viết luận'),
+}
+
 units = []
 listening = next((ROOT/'Listening').glob('*.docx'))
 blocks = read_document(listening, 'listening')
 starts = [i for i,b in enumerate(blocks) if b.get('text','').startswith('IELTS LISTENING PART ')]
 for n, begin in enumerate(starts):
     group = blocks[begin:starts[n+1] if n+1 < len(starts) else len(blocks)]
-    unit = lesson(f'listening-{n+1}', group[0]['text'].split(': ',1)[-1].title(), 'Listening', f'Part {n+1}', listening)
+    title, part_label = LISTENING_META[n]
+    unit = lesson(f'listening-{n+1}', title, 'Listening', part_label, listening)
+    unit['source'] = f'Học liệu kỹ năng Nghe · {part_label}'
     stage = 'theory'
     if n == 0:
         unit['stages']['theory'].extend(blocks[:begin])
@@ -95,7 +113,9 @@ for folder, skill in [('Speaking','Speaking'),('Writing','Writing')]:
         number = int(re.search(r'(?:Part|Task)_(\d)',file.name)[1])
         prefix = skill.lower()+'-'+str(number)
         blocks = read_document(file,prefix)
-        unit = lesson(prefix, f'{skill} '+('Part ' if skill=='Speaking' else 'Task ')+str(number), skill, ('Part ' if skill=='Speaking' else 'Task ')+str(number), file)
+        title, part_label = (SPEAKING_META if skill == 'Speaking' else WRITING_META)[number]
+        unit = lesson(prefix, title, skill, part_label, file)
+        unit['source'] = f'Học liệu kỹ năng {"Nói" if skill == "Speaking" else "Viết"} · {part_label}'
         stage = None
         introduction = []
         for block in blocks:
@@ -129,7 +149,8 @@ keys = [i for i,b in enumerate(blocks[key_start:],key_start) if re.match(r'^[1-8
 common = next(i for i,b in enumerate(blocks) if b.get('text') == 'Common mistakes and review')
 for n,begin in enumerate(starts):
     group = blocks[begin:starts[n+1] if n+1 < len(starts) else key_start]
-    unit = lesson(f'reading-{n+1}', group[0]['text'].split('. ',1)[-1], 'Reading', 'Question type '+str(n+1), reading)
+    unit = lesson(f'reading-{n+1}', group[0]['text'].split('. ',1)[-1], 'Reading', f'Dạng {n+1}', reading)
+    unit['source'] = f'Học liệu kỹ năng Đọc · Dạng {n+1}'
     stage = 'theory'
     for block in group[1:]:
         value = block.get('text','')

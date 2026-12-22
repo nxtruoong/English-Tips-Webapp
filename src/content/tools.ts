@@ -102,7 +102,7 @@ export const speakingPlaces: { title: string; text: string; tips: string[] }[] =
     title: 'Học nhóm với bạn bè',
     text: 'Nhóm 2–4 người, mỗi tuần 1–2 buổi khoảng 30 phút. Không cần ai giỏi hơn: mục tiêu là được nói thường xuyên.',
     tips: [
-      'Dùng câu hỏi Speaking Part 1 trong mục Luyện tập làm đề tài.',
+      'Dùng câu hỏi dạng Hỏi đáp ngắn trong mục Luyện tập làm đề tài.',
       'Mỗi người ghi âm câu trả lời, nghe lại và góp ý 1 điểm cụ thể.',
     ],
   },

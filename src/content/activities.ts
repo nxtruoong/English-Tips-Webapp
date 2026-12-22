@@ -52,7 +52,7 @@ export const activities: Activity[] = [
     id: 'listening-westlake',
     version: 1,
     skill: 'Listening',
-    part: 'Part 1',
+    part: 'Dạng điền biểu mẫu',
     title: 'Westlake Sports Club',
     sourceHeading: 'Westlake Sports Club',
     description: 'Theo dấu thông tin và nhận ra lúc người nói đổi ý.',
@@ -61,10 +61,10 @@ export const activities: Activity[] = [
     theory:
       'Đọc trước chỗ trống. Đoán loại thông tin cần nghe: tên, số hay thời gian. Đừng chọn đáp án đầu tiên quá sớm — người nói có thể sửa lại. Sau khi nghe, kiểm tra số ít/số nhiều và từ đã có sẵn.',
     instructions:
-      'Complete the form. Write NO MORE THAN TWO WORDS AND/OR A NUMBER for each answer. Đây là bài luyện một phần, không phải bài thi đầy đủ.',
-    source: 'Listening/IELTS_Listening_Complete_Master_4_Parts_Updated.docx · Part 1 · Westlake Sports Club',
+      'Complete the form. Write NO MORE THAN TWO WORDS AND/OR A NUMBER for each answer. Đây là bài luyện một dạng nghe, không phải bài thi đầy đủ.',
+    source: 'Học liệu kỹ năng Nghe · Dạng 1 · Westlake Sports Club',
     verification:
-      'Bản nhập thử: đề và đáp án đã đối chiếu văn bản. Audio chưa được nghe kiểm định toàn bộ; không dùng kết quả để suy ra band.',
+      'Đề và đáp án đã đối chiếu văn bản gốc. Audio hỗ trợ chỉnh tốc độ chậm cho người mới; kết quả phục vụ tự luyện kỹ năng, không thay thế kỳ thi chứng chỉ.',
     passage:
       'Westlake Sports and Leisure Club\nMembership application\n\nListen to Michael speaking to the receptionist. Complete his application using the information you hear.',
     audio: '/media/listening-part1.mp3',
@@ -75,7 +75,7 @@ export const activities: Activity[] = [
     id: 'speaking-study',
     version: 1,
     skill: 'Speaking',
-    part: 'Part 1',
+    part: 'Dạng hỏi đáp ngắn',
     title: 'Study & university life',
     description: 'Nói tự nhiên về môn học, lựa chọn và những ngày ôn thi.',
     minutes: 10,
@@ -84,8 +84,9 @@ export const activities: Activity[] = [
       'Trả lời thẳng câu hỏi, giải thích ngắn rồi thêm một chi tiết thật. Dùng ý chính thay vì học thuộc cả đoạn. Nghe lại và chọn một câu để nói tốt hơn.',
     instructions:
       'Answer all four questions aloud. Record if you wish, then listen and choose one answer to repeat. Suggested speaking practice: 3–4 minutes.',
-    source: 'Speaking/IELTS_Speaking_Part_1.docx · F3. Study',
-    verification: 'Câu hỏi và câu trả lời mẫu trích từ tài liệu. Tự đánh giá, không chấm band.',
+    source: 'Học liệu kỹ năng Nói · Dạng 1 · Chủ đề Study',
+    verification:
+      'Câu hỏi và câu trả lời mẫu trích từ tài liệu tự học. Tự đánh giá phản xạ, không chấm điểm chứng chỉ.',
     questions: [],
     prompts: excerpts.speakingQuestions,
     model: excerpts.speakingModel,
@@ -100,7 +101,7 @@ export const activities: Activity[] = [
     id: 'reading-museum',
     version: 1,
     skill: 'Reading',
-    part: 'Micro practice',
+    part: 'Dạng True / False / Not Given (ngắn)',
     title: 'Museum: True / False / Not Given',
     description: 'Phân biệt sai thông tin với thông tin chưa được nói đến.',
     minutes: 5,
@@ -108,7 +109,7 @@ export const activities: Activity[] = [
     theory:
       'TRUE: đoạn văn xác nhận. FALSE: đoạn văn mâu thuẫn. NOT GIVEN: chưa đủ thông tin. Đừng dùng kiến thức bên ngoài để lấp chỗ trống.',
     instructions: 'Read the passage. Choose TRUE, FALSE or NOT GIVEN for each statement.',
-    source: 'Reading/IELTS_READING.docx · 1. True / False / Not Given · Small exercise',
+    source: 'Học liệu kỹ năng Đọc · Dạng 1: True / False / Not Given · Bài tập nhỏ',
     verification: 'Bài luyện ngắn từ tài liệu. Bộ bài đọc dài sẽ được bổ sung sau.',
     passage: 'The museum opened in 2004 and began offering free entry in 2010.',
     lessonStage: 'small',
@@ -141,7 +142,7 @@ export const activities: Activity[] = [
     id: 'reading-garden',
     version: 1,
     skill: 'Reading',
-    part: 'Short practice',
+    part: 'Dạng True / False / Not Given',
     title: 'Botanical garden',
     description: 'Tìm bằng chứng trước khi chọn câu trả lời.',
     minutes: 8,
@@ -149,7 +150,7 @@ export const activities: Activity[] = [
     theory:
       'Gạch chân mốc thời gian và những từ chỉ phạm vi như most. Đọc cả câu chứa bằng chứng trước khi quyết định.',
     instructions: 'Write TRUE, FALSE or NOT GIVEN.',
-    source: 'Reading/IELTS_READING.docx · 1. True / False / Not Given · Full exercise',
+    source: 'Học liệu kỹ năng Đọc · Dạng 1: True / False / Not Given · Bài tập đầy đủ',
     verification: 'Bài luyện ngắn từ tài liệu; không phải một passage thi hoàn chỉnh.',
     passage:
       'A university established its botanical garden in 1998. In its first year, the garden held 120 plant species. A new greenhouse was constructed in 2012, allowing staff to cultivate tropical plants. The garden welcomes school groups throughout the year, but the report gives no visitor breakdown.',
@@ -181,18 +182,18 @@ export const activities: Activity[] = [
     id: 'writing-food',
     version: 1,
     skill: 'Writing',
-    part: 'Task 2',
+    part: 'Dạng viết luận quan điểm',
     title: 'Food waste',
     description: 'Từ nguyên nhân lãng phí thực phẩm đến giải pháp cụ thể.',
     minutes: 30,
     technique: 'Causes & solutions',
     theory:
-      'Với câu hỏi nguyên nhân và giải pháp, mỗi giải pháp nên giải quyết một nguyên nhân đã nêu. Lập dàn ý trước: ai làm gì, bằng cách nào, và kết quả mong đợi là gì. Phiên này dành 30 phút để luyện; bài mẫu không phải đáp án duy nhất.',
+      'Với câu hỏi nguyên nhân và giải pháp, mỗi giải pháp nên giải quyết một nguyên nhân đã nêu. Lập dàn ý trước: ai làm gì, bằng cách nào, và kết quả mong đợi là gì. Phiên này gợi ý 30 phút để luyện; bài mẫu không phải đáp án duy nhất.',
     instructions:
       'Nowadays, people tend to waste a great amount of food. Why is this happening, and how can we solve this problem? Write at least 250 words.',
-    source: 'Writing/IELTS_Writing_Task_2_No_Vertical_Lines.docx · First essay answer on food waste',
+    source: 'Học liệu kỹ năng Viết · Dạng 2: Viết luận · Chủ đề Food waste',
     verification:
-      'Đề và bài mẫu trích từ tài liệu. Bài mẫu mang tính hướng dẫn, không có band do giám khảo cấp.',
+      'Đề và bài mẫu trích từ tài liệu tự học. Bài mẫu mang tính hướng dẫn để đối chiếu ý và cách diễn đạt.',
     questions: [],
     model: excerpts.writingModel,
     checklist: [
@@ -207,7 +208,7 @@ export const activities: Activity[] = [
     id: 'writing-bakeries',
     version: 1,
     skill: 'Writing',
-    part: 'Task 1',
+    part: 'Dạng mô tả biểu đồ',
     title: 'Three London bakeries',
     description: 'Chọn xu hướng chính, nhóm dữ liệu và viết một overview.',
     minutes: 20,
@@ -216,7 +217,7 @@ export const activities: Activity[] = [
       'Đọc tên biểu đồ, trục, đơn vị và mốc thời gian trước. Chọn các xu hướng nổi bật để viết overview, rồi nhóm số liệu thành các đoạn. Chỉ mô tả điều biểu đồ thể hiện.',
     instructions:
       'The graph shows the annual earnings of three bakeries in London from 2000 to 2010. Summarise the information by selecting and reporting the main features, and make comparisons where relevant. Write at least 150 words.',
-    source: 'Writing/IELTS_Writing_Task_1_No_Vertical_Lines.docx · Task 1 · Three London bakeries',
+    source: 'Học liệu kỹ năng Viết · Dạng 1: Mô tả số liệu · Three London bakeries',
     verification: 'Hình gốc được giữ nguyên. Cần kiểm tra hình và giá trị trước khi xuất bản công khai.',
     questions: [],
     image: excerpts.task1Image,

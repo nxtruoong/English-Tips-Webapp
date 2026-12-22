@@ -16,10 +16,14 @@ import {
   WalletCards,
   MessageSquareText,
   Users,
+  Sprout,
+  UserCheck,
+  LogIn,
 } from 'lucide-react';
 import { activities } from './content/activities';
 import { emptyData, newAttempt, type Activity, type Attempt, type Skill } from './domain';
 import { useStudyData } from './useStudyData';
+import { getCurrentUser, roleLabel, studyStorageKey, type SessionUser } from './auth';
 import { adjustStudyDay, dayKey } from './streak';
 import { CourseLoader } from './CourseReader';
 import {
@@ -48,11 +52,16 @@ import { suggestedLessons, type Level } from './content/levels';
 import { FEEDBACK_FORM_URL, feedbackReady } from './config';
 import { GuidePage, guideRoutes } from './pages/GuideTabs';
 import { CommunityPage } from './pages/CommunityPage';
+import { AccountPage } from './pages/AccountPage';
+import { StarterPage } from './pages/StarterPage';
 
 const getRoute = () => location.hash.slice(1) || 'today';
 
 export default function App() {
-  const { data, ready, saveState, storageError, conflict, mutate, reload, dismissConflict } = useStudyData();
+  const [user, setUser] = useState<SessionUser | null>(() => getCurrentUser());
+  const { data, ready, saveState, storageError, conflict, mutate, reload, dismissConflict } = useStudyData(
+    studyStorageKey(user),
+  );
   const [route, setRoute] = useState(getRoute);
   // Opened without a destination: a first-time visitor is sent to the start guide once data loads.
   const [landing] = useState(() => !location.hash.slice(1));
@@ -264,6 +273,7 @@ export default function App() {
   const nav = [
     { id: 'guide', label: 'Cẩm nang', Icon: Lightbulb },
     { id: 'today', label: 'Tổng quan', Icon: LayoutDashboard },
+    { id: 'starter', label: 'Khởi động', Icon: Sprout },
     { id: 'courses', label: 'Bài học', Icon: BookOpenText },
     { id: 'practice', label: 'Luyện tập', Icon: LibraryBig },
     { id: 'cards', label: 'Từ vựng', Icon: WalletCards },
@@ -308,6 +318,29 @@ export default function App() {
             </a>
           ))}
         </nav>
+        <button
+          className={
+            section === 'account' ? 'sidebar-toggle account-button active' : 'sidebar-toggle account-button'
+          }
+          onClick={() => go('account')}
+          aria-current={section === 'account' ? 'page' : undefined}
+          aria-label={
+            user ? `Tài khoản ${user.displayName} (${roleLabel(user.role)})` : 'Đăng nhập tài khoản Người học'
+          }
+          title={
+            collapsed
+              ? user
+                ? `${user.displayName} (${roleLabel(user.role)})`
+                : 'Đăng nhập · Người học'
+              : undefined
+          }
+        >
+          {user ? <UserCheck size={22} strokeWidth={1.5} /> : <LogIn size={22} strokeWidth={1.5} />}
+          <span className="account-button-text">
+            <strong>{user ? user.displayName : 'Đăng nhập'}</strong>
+            <small>{user ? roleLabel(user.role) : 'Vai trò: Người học'}</small>
+          </span>
+        </button>
         <button
           className="sidebar-toggle theme-toggle"
           onClick={toggleTheme}
@@ -372,6 +405,7 @@ export default function App() {
             {route === 'today' && (
               <TodayPage
                 data={data}
+                user={user}
                 today={today}
                 pending={pending}
                 next={next}
@@ -383,6 +417,14 @@ export default function App() {
                 setReviewTab={setReviewTab}
                 go={go}
                 setLevel={setLevel}
+              />
+            )}
+            {route === 'starter' && (
+              <StarterPage
+                cards={data.cards}
+                onAddCard={input => addCard(input)}
+                onAddDeck={addDeck}
+                go={go}
               />
             )}
             {route === 'courses' && (
@@ -464,7 +506,10 @@ export default function App() {
             {route === 'resources' && <ResourcesPage />}
             {route === 'tools' && <ToolsPage />}
             {(route === 'community' || route.startsWith('community/')) && (
-              <CommunityPage key={route} threadId={route.split('/')[1] || undefined} />
+              <CommunityPage key={route} threadId={route.split('/')[1] || undefined} user={user} />
+            )}
+            {route === 'account' && (
+              <AccountPage user={user} data={data} today={today} onAuthChange={setUser} go={go} />
             )}
             {route === 'start' && (
               <StartPage data={data} setLevel={setLevel} setGoal={setGoal} openLesson={openLesson} go={go} />
@@ -484,14 +529,17 @@ export default function App() {
             {route === 'data' && (
               <DataSettings
                 data={data}
+                user={user}
                 setGoal={setGoal}
                 setLevel={setLevel}
                 onImport={value => mutate(() => value, { immediate: true })}
                 onClear={() => mutate(emptyData, { immediate: true })}
+                go={go}
               />
             )}
             {![
               'today',
+              'starter',
               'courses',
               'practice',
               'review',
@@ -500,6 +548,7 @@ export default function App() {
               'start',
               'data',
               'community',
+              'account',
               ...guideRoutes,
             ].includes(route) &&
               !route.startsWith('community/') &&
@@ -514,7 +563,10 @@ export default function App() {
           </>
         )}
         <footer className="site-footer">
-          <span>EngStudyMate · Ứng dụng tự luyện của sinh viên, không thuộc tổ chức thi IELTS.</span>
+          <span>
+            EngStudyMate · Nền tảng tự học 4 kỹ năng tiếng Anh cho sinh viên — áp dụng cho cả học kỹ năng lẫn
+            ôn thi chứng chỉ.
+          </span>
           {feedbackReady() ? (
             <a className="feedback-button" href={FEEDBACK_FORM_URL} target="_blank" rel="noreferrer">
               <MessageSquareText size={16} aria-hidden="true" />

@@ -91,6 +91,7 @@ function Review({
   const [position, setPosition] = useState(0);
   const [shown, setShown] = useState(false);
   const [result, setResult] = useState({ remembered: 0, forgotten: 0 });
+  const [slowSpeech, setSlowSpeech] = useState(false);
   // Answer buttons replace the reveal button and vice versa; keep keyboard focus in the card.
   const panel = useRef<HTMLElement>(null);
   const refocus = () =>
@@ -150,11 +151,12 @@ function Review({
     if (!session) setSession(queue);
     setShown(s => !s);
   }
-  function speak(event: MouseEvent) {
+  function speak(event: MouseEvent, text: string, rate = slowSpeech ? 0.72 : 1) {
     event.stopPropagation();
     try {
-      const utterance = new SpeechSynthesisUtterance(card!.word);
+      const utterance = new SpeechSynthesisUtterance(text);
       utterance.lang = 'en-US';
+      utterance.rate = rate;
       speechSynthesis.cancel();
       speechSynthesis.speak(utterance);
     } catch {
@@ -179,9 +181,20 @@ function Review({
     >
       <div className="panel-head">
         <h2>Ôn hôm nay</h2>
-        <span>
-          {position + 1}/{queue.length}
-        </span>
+        <div className="flip-head-tools">
+          <button
+            type="button"
+            className={slowSpeech ? 'speed-chip selected' : 'speed-chip'}
+            aria-pressed={slowSpeech}
+            onClick={() => setSlowSpeech(s => !s)}
+            title="Đọc chậm 0.7x cho người mới nghe rõ từng âm"
+          >
+            Đọc chậm 0.7x
+          </button>
+          <span>
+            {position + 1}/{queue.length}
+          </span>
+        </div>
       </div>
       <div className="flip-progress" aria-hidden="true">
         <span style={{ width: `${progress}%` }} />
@@ -216,13 +229,22 @@ function Review({
         <button
           type="button"
           className="flip-speak"
-          onClick={speak}
+          onClick={e => speak(e, card.word)}
           aria-label="Nghe phát âm"
           title="Nghe phát âm"
         >
           <Volume2 size={18} />
         </button>
       </div>
+      {shown && card.example && (
+        <button
+          type="button"
+          className="text-button flip-speak-example"
+          onClick={e => speak(e, card.example!)}
+        >
+          <Volume2 size={16} /> Nghe câu ví dụ
+        </button>
+      )}
       {shown ? (
         <div className="flip-answers">
           <button className="flip-forgot" onClick={() => answer(false)}>

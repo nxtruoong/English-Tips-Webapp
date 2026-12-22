@@ -20,20 +20,20 @@ function db(): Promise<IDBDatabase> {
   }
   return database;
 }
-export async function readData(): Promise<StudyData> {
+export async function readData(storageKey = 'data'): Promise<StudyData> {
   const conn = await db();
   return new Promise((resolve, reject) => {
     const tx = conn.transaction('study', 'readonly');
-    const request = tx.objectStore('study').get('data');
+    const request = tx.objectStore('study').get(storageKey);
     request.onsuccess = () => resolve(request.result ? validateData(request.result, true) : emptyData());
     request.onerror = () => reject(request.error);
   });
 }
-export async function writeData(data: StudyData): Promise<void> {
+export async function writeData(data: StudyData, storageKey = 'data'): Promise<void> {
   const conn = await db();
   return new Promise((resolve, reject) => {
     const tx = conn.transaction('study', 'readwrite');
-    tx.objectStore('study').put(data, 'data');
+    tx.objectStore('study').put(data, storageKey);
     tx.oncomplete = () => resolve();
     tx.onerror = () => reject(tx.error);
     tx.onabort = () => reject(tx.error || new Error('Lưu dữ liệu bị gián đoạn.'));
