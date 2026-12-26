@@ -77,11 +77,6 @@
   flex-direction: column;
   gap: 2px;
   margin: 0;
-  padding: 8px;
-  background: var(--sheet);
-  border: 1px solid var(--line);
-  border-radius: var(--radius-card);
-  box-shadow: var(--shadow-card);
 }
 .lesson-rail .lesson-stages button {
   justify-content: flex-start;
@@ -89,7 +84,7 @@
   min-height: 46px;
   padding: 8px 10px;
   border: 0;
-  border-radius: 8px;
+  border-radius: var(--radius-control);
   background: transparent;
   font-size: var(--text-sm);
   font-weight: 500;
@@ -146,7 +141,7 @@
   gap: 8px;
   padding: 6px 10px;
   border: 0;
-  border-radius: 6px;
+  border-radius: var(--radius-control);
   background: none;
   font-size: var(--text-sm);
   font-weight: 400;
@@ -180,20 +175,18 @@
 
 /* Content column */
 .lesson-page .lesson-content {
-  padding: 30px 34px;
-  border-radius: var(--radius-card);
-  box-shadow: var(--shadow-card);
+  padding: 0;
+  border: 0;
+  background: none;
 }
 .lesson-page .lesson-stage-heading {
   display: block;
   border: 0;
   padding: 0;
-  margin-bottom: 10px;
+  margin-bottom: 16px;
 }
 .lesson-page .lesson-stage-heading .metadata {
   font-size: var(--text-xs);
-  font-weight: 600;
-  color: var(--skill, var(--accent));
 }
 .lesson-page .lesson-stage-heading h2 {
   font-size: var(--text-3xl);
@@ -214,8 +207,8 @@
   justify-content: flex-start;
   gap: 14px;
   padding: 14px 16px;
-  border: 1px solid var(--accent-border);
-  border-radius: 10px;
+  border: 0;
+  border-radius: var(--radius-control);
   background: var(--tint);
   color: var(--accent-ink);
 }
@@ -240,7 +233,8 @@
 }
 
 .lesson-page .lesson-audio {
-  border-radius: 10px;
+  border-radius: var(--radius-control);
+  border: 0;
   background: var(--surface-subtle);
   margin: 0 0 22px;
 }
@@ -259,7 +253,7 @@
 .lesson-page .source-section {
   padding: 0;
   border: 1px solid var(--line);
-  border-radius: 10px;
+  border-radius: var(--radius-control);
   background: var(--sheet);
 }
 .lesson-page .source-section[open] {
@@ -277,7 +271,7 @@
   font-weight: 600;
   color: var(--ink);
   line-height: 1.5;
-  border-radius: 10px;
+  border-radius: var(--radius-control);
 }
 .lesson-page .source-section > summary::-webkit-details-marker {
   display: none;
@@ -301,7 +295,7 @@
   font-size: var(--text-xs);
   font-weight: 500;
   padding: 2px 8px;
-  border-radius: 4px;
+  border-radius: var(--radius-tag);
   background: var(--surface-muted);
   color: var(--muted);
 }
@@ -340,19 +334,19 @@
 }
 .lesson-page .source-section-body figure {
   padding: 12px;
-  border-radius: 10px;
+  border-radius: var(--radius-control);
   background: var(--surface-subtle);
 }
 .lesson-page .lesson-table-scroll {
-  border-radius: 8px;
+  border-radius: var(--radius-control);
 }
 
 /* Answer sheet */
 .lesson-page .lesson-notebook {
   margin: 22px 0 4px;
   padding: 16px;
-  border: 1px solid var(--accent-border);
-  border-radius: 10px;
+  border: 0;
+  border-radius: var(--radius-control);
   background: var(--surface-subtle);
 }
 .notebook-head {
@@ -368,7 +362,7 @@
 }
 .lesson-page .lesson-notebook textarea {
   background: var(--sheet);
-  border-radius: 8px;
+  border-radius: var(--radius-control);
   line-height: 1.7;
 }
 .lesson-page .lesson-notebook textarea:focus-visible {
@@ -394,7 +388,7 @@
 }
 .complete-toggle {
   font-size: var(--text-sm);
-  border-radius: 8px;
+  border-radius: var(--radius-control);
 }
 .complete-toggle.on {
   background: var(--success-bg);
@@ -409,7 +403,7 @@
 .stage-link {
   gap: 12px;
   padding: 10px 16px;
-  border-radius: 10px;
+  border-radius: var(--radius-control);
   text-align: left;
   font-size: var(--text-md);
   font-weight: 600;
@@ -433,7 +427,6 @@
 }
 .stage-link.next small {
   color: var(--on-accent);
-  opacity: 0.8;
 }
 .stage-link.next:hover {
   background: var(--accent-hover);
@@ -473,7 +466,6 @@
   .lesson-rail .lesson-stages {
     display: grid;
     grid-template-columns: repeat(5, minmax(0, 1fr));
-    padding: 6px;
   }
   .lesson-rail .lesson-stages button {
     flex-direction: column;
@@ -486,9 +478,6 @@
   }
   .lesson-rail .lesson-stages button:last-child {
     grid-column: auto;
-  }
-  .lesson-page .lesson-content {
-    padding: 20px 16px;
   }
   .lesson-page .source-section-body {
     padding: 16px 14px;
@@ -535,8 +524,6 @@
 /* Structured source text: phases, numbered steps, bullets */
 .lesson-page .src-phase {
   margin: 26px 0 12px;
-  padding-left: 12px;
-  border-left: 3px solid var(--skill, var(--accent));
   font-size: var(--text-lg);
   font-weight: 600;
   color: var(--ink);
@@ -562,8 +549,8 @@
   height: 26px;
   padding: 0 6px;
   border-radius: 999px;
-  background: var(--skill-bg, var(--tint));
-  color: var(--skill, var(--accent));
+  background: var(--surface-muted);
+  color: var(--ink);
   font-size: var(--text-sm);
   font-weight: 600;
   line-height: 1;
@@ -590,7 +577,7 @@
   width: 6px;
   height: 6px;
   border-radius: 50%;
-  background: var(--skill, var(--accent));
+  background: var(--border-control-hover);
 }
 .lesson-page .source-paragraph strong {
   font-weight: 600;

@@ -1,14 +1,4 @@
-import {
-  ArrowRight,
-  BookOpenText,
-  Flame,
-  HeartHandshake,
-  LogIn,
-  Sprout,
-  Timer,
-  UserCheck,
-  WalletCards,
-} from 'lucide-react';
+import { ArrowRight, BookOpenText, Flame, LogIn, Sprout, Timer, UserCheck } from 'lucide-react';
 import { skills } from '../content/activities';
 import {
   lessonIndex as lessons,
@@ -139,78 +129,72 @@ export function TodayPage({
         </span>
       </header>
 
+      <section
+        className="hero"
+        data-skill={(pending ? next.skill : nextLesson.skill).toLowerCase()}
+        aria-labelledby="hero-title"
+      >
+        <div className="hero-main">
+          <div className="hero-copy">
+            <span className="eyebrow">
+              {pending ? 'Bài luyện đang làm dở' : doneHere ? 'Học tiếp' : 'Gợi ý bắt đầu'}
+            </span>
+            <h2 id="hero-title">{pending ? next.title : `${nextLesson.skill} · ${nextLesson.part}`}</h2>
+            <p>{pending ? next.description : nextLesson.title}</p>
+            <span className="hero-meta">
+              <Timer size={15} aria-hidden="true" />
+              {pending ? `${next.minutes} phút` : `${doneHere}/5 bước đã xong`}
+            </span>
+          </div>
+          <button
+            className="primary hero-cta"
+            onClick={() => (pending ? start(next) : openLesson(nextLesson))}
+          >
+            {pending || doneHere ? 'Học tiếp' : 'Bắt đầu học'}
+            <ArrowRight size={18} />
+          </button>
+        </div>
+        {!pending && (
+          <ol className="hero-steps" aria-label="5 bước của bài học">
+            {stages.map((step, i) => {
+              const done = progress?.completed.includes(step);
+              const state = done ? 'done' : i === currentIndex ? 'current' : '';
+              return (
+                <li key={step} className={state}>
+                  <button onClick={() => openLesson(nextLesson, step)}>
+                    <span className="step-dot">{done ? '✓' : i + 1}</span>
+                    {stageLabels[step]}
+                  </button>
+                </li>
+              );
+            })}
+          </ol>
+        )}
+      </section>
+      <StudyStrip data={data} todayKey={dayKey(today)}>
+        <div className="strip-cell">
+          <span className="strip-label">Thẻ từ vựng cần ôn</span>
+          <strong className="strip-value">
+            {dueCount} thẻ
+            <button className="text-button" onClick={() => go('cards')}>
+              {dueCount ? 'Ôn ngay' : data.cards.length ? 'Xem bộ thẻ' : 'Thêm thẻ'} <ArrowRight size={16} />
+            </button>
+          </strong>
+        </div>
+      </StudyStrip>
       <p className="calm-banner" role="note">
-        <HeartHandshake size={18} aria-hidden="true" />
-        <span>
-          <strong>Học không áp lực:</strong> chuỗi ngày học, mục tiêu ngày và thanh tiến độ chỉ để ghi nhận nỗ
-          lực và tạo động lực — nghỉ một hôm không bị phạt và không khóa bài học.
-        </span>
+        <strong>Học không áp lực:</strong> chuỗi ngày, mục tiêu và tiến độ chỉ để tạo động lực. Nghỉ một hôm
+        không bị phạt, bài học không bị khóa.
       </p>
 
-      {!data.level && <LevelPanel data={data} setLevel={setLevel} openLesson={openLesson} />}
+      {!data.level && (
+        <div className="today-section">
+          <LevelPanel data={data} setLevel={setLevel} openLesson={openLesson} />
+        </div>
+      )}
 
-      <div className="today-top">
-        <section
-          className="hero"
-          data-skill={(pending ? next.skill : nextLesson.skill).toLowerCase()}
-          aria-labelledby="hero-title"
-        >
-          <div className="hero-main">
-            <div className="hero-copy">
-              <span className="eyebrow">
-                {pending ? 'Bài luyện đang làm dở' : doneHere ? 'Học tiếp' : 'Gợi ý bắt đầu'}
-              </span>
-              <h2 id="hero-title">{pending ? next.title : `${nextLesson.skill} · ${nextLesson.part}`}</h2>
-              <p>{pending ? next.description : nextLesson.title}</p>
-              <span className="hero-meta">
-                <Timer size={15} aria-hidden="true" />
-                {pending ? `${next.minutes} phút` : `${doneHere}/5 bước đã xong`}
-              </span>
-            </div>
-            <button
-              className="primary hero-cta"
-              onClick={() => (pending ? start(next) : openLesson(nextLesson))}
-            >
-              {pending || doneHere ? 'Học tiếp' : 'Bắt đầu học'}
-              <ArrowRight size={18} />
-            </button>
-          </div>
-          {!pending && (
-            <ol className="hero-steps" aria-label="5 bước của bài học">
-              {stages.map((step, i) => {
-                const done = progress?.completed.includes(step);
-                const state = done ? 'done' : i === currentIndex ? 'current' : '';
-                return (
-                  <li key={step} className={state}>
-                    <button onClick={() => openLesson(nextLesson, step)}>
-                      <span className="step-dot">{done ? '✓' : i + 1}</span>
-                      {stageLabels[step]}
-                    </button>
-                  </li>
-                );
-              })}
-            </ol>
-          )}
-        </section>
-        <StudyStrip data={data} todayKey={dayKey(today)}>
-          <div className="strip-cell">
-            <WalletCards size={22} strokeWidth={1.6} aria-hidden="true" />
-            <div>
-              <span className="strip-label">Thẻ từ vựng cần ôn</span>
-              <strong className="strip-value">
-                {dueCount} thẻ
-                <button className="text-button" onClick={() => go('cards')}>
-                  {dueCount ? 'Ôn ngay' : data.cards.length ? 'Xem bộ thẻ' : 'Thêm thẻ'}{' '}
-                  <ArrowRight size={16} />
-                </button>
-              </strong>
-            </div>
-          </div>
-        </StudyStrip>
-      </div>
-
-      <section className="tracks-section" aria-labelledby="tracks-title">
-        <div className="tracks-head">
+      <section className="today-section" aria-labelledby="tracks-title">
+        <div className="today-head">
           <div>
             <h2 id="tracks-title">Tài nguyên web theo nhu cầu học</h2>
             <p>
@@ -220,11 +204,9 @@ export function TodayPage({
           </div>
         </div>
         <div className="tracks-grid">
-          <article className={isBeginner ? 'panel track-card highlighted' : 'panel track-card'}>
+          <article className="track-card">
             <div className="track-head">
-              <span className="track-icon beginner" aria-hidden="true">
-                <Sprout size={20} strokeWidth={1.7} />
-              </span>
+              <Sprout size={20} strokeWidth={1.7} aria-hidden="true" />
               <div>
                 <h3>Người mới học hoặc mất gốc</h3>
                 <p>Nhịp nhẹ 10–15 phút/ngày, gỡ gốc phát âm và mẫu câu trước.</p>
@@ -270,7 +252,7 @@ export function TodayPage({
               </li>
             </ul>
             <div className="track-actions">
-              <button className="primary" onClick={() => go('starter')}>
+              <button onClick={() => go('starter')}>
                 Mở Góc khởi động <ArrowRight size={16} />
               </button>
               {!isBeginner && (
@@ -281,11 +263,9 @@ export function TodayPage({
             </div>
           </article>
 
-          <article className={isIntensive ? 'panel track-card highlighted' : 'panel track-card'}>
+          <article className="track-card">
             <div className="track-head">
-              <span className="track-icon intensive" aria-hidden="true">
-                <Flame size={20} strokeWidth={1.7} />
-              </span>
+              <Flame size={20} strokeWidth={1.7} aria-hidden="true" />
               <div>
                 <h3>Người muốn học nhiều & luyện sâu</h3>
                 <p>Đi trọn 17 dạng bài 4 kỹ năng, thực hành và sửa lỗi có hệ thống.</p>
@@ -331,7 +311,7 @@ export function TodayPage({
               </li>
             </ul>
             <div className="track-actions">
-              <button className="primary" onClick={() => go('courses')}>
+              <button onClick={() => go('courses')}>
                 <BookOpenText size={16} /> Vào 17 dạng bài
               </button>
               <button className="text-button" onClick={() => go('practice')}>
@@ -342,11 +322,11 @@ export function TodayPage({
         </div>
       </section>
 
-      <section className="roadmap" aria-labelledby="roadmap-title">
-        <div className="roadmap-head">
+      <section className="today-section roadmap" aria-labelledby="roadmap-title">
+        <div className="today-head">
           <div>
             <h2 id="roadmap-title">Lộ trình 4 kỹ năng</h2>
-            <p className="roadmap-sub">
+            <p>
               Mốc tiến độ để bạn nhìn lại chặng đường đã đi và thêm động lực — chọn bất kỳ ô nào để mở bài.
             </p>
           </div>
@@ -356,7 +336,13 @@ export function TodayPage({
         </div>
         <div className="roadmap-map">
           {skills.map(skill => (
-            <div className="roadmap-group" key={skill} data-skill={skill.toLowerCase()}>
+            <div
+              className="roadmap-group"
+              key={skill}
+              data-skill={skill.toLowerCase()}
+              style={{ flexGrow: lessons.filter(l => l.skill === skill).length }}
+            >
+              <small>{skill}</small>
               <div className="roadmap-cols">
                 {lessons
                   .filter(l => l.skill === skill)
@@ -377,7 +363,6 @@ export function TodayPage({
                     );
                   })}
               </div>
-              <small>{skill}</small>
             </div>
           ))}
         </div>
@@ -392,44 +377,44 @@ export function TodayPage({
         </ul>
       </section>
 
-      <div className="today-grid">
-        <div className="today-main">
-          {data.level && <LevelPanel data={data} setLevel={setLevel} openLesson={openLesson} />}
+      {data.level && (
+        <div className="today-section">
+          <LevelPanel data={data} setLevel={setLevel} openLesson={openLesson} />
         </div>
+      )}
 
-        <aside className="today-side">
-          {weekTotal > 0 && (
-            <section className="panel">
-              <div className="panel-head">
-                <h2>7 ngày qua</h2>
-                <span>{weekTotal} lượt luyện</span>
-              </div>
-              <div className="week-chart" role="img" aria-label={`${weekTotal} lượt luyện trong 7 ngày qua`}>
-                {week.map((d, i) => (
-                  <div key={d.key} className={i === 6 ? 'today' : ''}>
-                    <span
-                      className="bar"
-                      style={{ height: `${(d.count / weekMax) * 100}%` }}
-                      title={`${d.count}`}
-                    />
-                    <small>{d.label}</small>
-                  </div>
-                ))}
-              </div>
-              <button
-                className="text-button"
-                onClick={() => {
-                  setReviewTab('history');
-                  go('review');
-                }}
-              >
-                Xem lịch sử học <ArrowRight size={17} />
-              </button>
-            </section>
-          )}
-          <UitNote />
-        </aside>
-      </div>
+      <aside className="today-section today-side">
+        {weekTotal > 0 && (
+          <section>
+            <div className="panel-head">
+              <h2>7 ngày qua</h2>
+              <span>{weekTotal} lượt luyện</span>
+            </div>
+            <div className="week-chart" role="img" aria-label={`${weekTotal} lượt luyện trong 7 ngày qua`}>
+              {week.map((d, i) => (
+                <div key={d.key} className={i === 6 ? 'today' : ''}>
+                  <span
+                    className="bar"
+                    style={{ height: `${(d.count / weekMax) * 100}%` }}
+                    title={`${d.count}`}
+                  />
+                  <small>{d.label}</small>
+                </div>
+              ))}
+            </div>
+            <button
+              className="text-button"
+              onClick={() => {
+                setReviewTab('history');
+                go('review');
+              }}
+            >
+              Xem lịch sử học <ArrowRight size={17} />
+            </button>
+          </section>
+        )}
+        <UitNote />
+      </aside>
     </>
   );
 }

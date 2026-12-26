@@ -89,7 +89,7 @@ export function PracticePage({
                 <span>
                   <Clock size={14} /> {a.minutes} phút
                 </span>
-                <button className={s === 'done' ? '' : 'primary'} onClick={() => start(a)}>
+                <button className={s === 'draft' ? 'primary' : ''} onClick={() => start(a)}>
                   {actionLabel[s]} <ArrowRight size={16} />
                 </button>
               </div>

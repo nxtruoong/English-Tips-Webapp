@@ -4,7 +4,6 @@ import {
   Moon,
   Lightbulb,
   Sun,
-  ChevronRight,
   History,
   Laptop,
   Layers,
@@ -270,17 +269,32 @@ export default function App() {
     reveal();
     void document.fonts?.ready.then(reveal);
   }, [section]);
-  const nav = [
-    { id: 'guide', label: 'Cẩm nang', Icon: Lightbulb },
+  const studyNav = [
     { id: 'today', label: 'Tổng quan', Icon: LayoutDashboard },
     { id: 'starter', label: 'Khởi động', Icon: Sprout },
     { id: 'courses', label: 'Bài học', Icon: BookOpenText },
     { id: 'practice', label: 'Luyện tập', Icon: LibraryBig },
     { id: 'cards', label: 'Từ vựng', Icon: WalletCards },
     { id: 'review', label: 'Ôn lại', Icon: History },
+  ];
+  const supportNav = [
+    { id: 'guide', label: 'Cẩm nang', Icon: Lightbulb },
     { id: 'community', label: 'Cộng đồng', Icon: Users },
     { id: 'tools', label: 'Công cụ', Icon: Wrench },
   ];
+  const navLink = ({ id, label, Icon }: (typeof studyNav)[number]) => (
+    <a
+      key={id}
+      href={`#${id}`}
+      className={section === id ? 'active' : ''}
+      aria-current={section === id ? 'page' : undefined}
+      title={collapsed ? label : undefined}
+    >
+      <Icon size={20} strokeWidth={1.6} aria-hidden="true" />
+      <span>{label}</span>
+    </a>
+  );
+  const themeLabel = theme === 'dark' ? 'Chuyển sang giao diện sáng' : 'Chuyển sang giao diện tối';
 
   return (
     <div className={collapsed ? 'app-shell collapsed' : 'app-shell'}>
@@ -298,81 +312,72 @@ export default function App() {
       <aside className="sidebar">
         <a className="wordmark" href="#today" aria-label="EngStudyMate — về Hôm nay">
           <span className="brand-mark">
-            <Layers size={23} strokeWidth={1.8} />
+            <Layers size={19} strokeWidth={2} />
           </span>
           <span>
             EngStudyMate<small>Luyện tiếng Anh</small>
           </span>
         </a>
         <nav aria-label="Điều hướng chính">
-          {nav.map(({ id, label, Icon }) => (
-            <a
-              key={id}
-              href={`#${id}`}
-              className={section === id ? 'active' : ''}
-              aria-current={section === id ? 'page' : undefined}
-              title={collapsed ? label : undefined}
-            >
-              <Icon size={22} strokeWidth={1.5} />
-              <span>{label}</span>
-            </a>
-          ))}
+          <div className="nav-group">{studyNav.map(navLink)}</div>
+          <div className="nav-group" role="group" aria-labelledby="nav-support">
+            <span className="nav-label" id="nav-support">
+              Hỗ trợ
+            </span>
+            {supportNav.map(navLink)}
+          </div>
         </nav>
-        <button
-          className={
-            section === 'account' ? 'sidebar-toggle account-button active' : 'sidebar-toggle account-button'
-          }
-          onClick={() => go('account')}
-          aria-current={section === 'account' ? 'page' : undefined}
-          aria-label={
-            user ? `Tài khoản ${user.displayName} (${roleLabel(user.role)})` : 'Đăng nhập tài khoản Người học'
-          }
-          title={
-            collapsed
-              ? user
-                ? `${user.displayName} (${roleLabel(user.role)})`
-                : 'Đăng nhập · Người học'
-              : undefined
-          }
-        >
-          {user ? <UserCheck size={22} strokeWidth={1.5} /> : <LogIn size={22} strokeWidth={1.5} />}
-          <span className="account-button-text">
-            <strong>{user ? user.displayName : 'Đăng nhập'}</strong>
-            <small>{user ? roleLabel(user.role) : 'Vai trò: Người học'}</small>
-          </span>
-        </button>
-        <button
-          className="sidebar-toggle theme-toggle"
-          onClick={toggleTheme}
-          aria-label={theme === 'dark' ? 'Chuyển sang giao diện sáng' : 'Chuyển sang giao diện tối'}
-          title={collapsed ? (theme === 'dark' ? 'Giao diện sáng' : 'Giao diện tối') : undefined}
-        >
-          {theme === 'dark' ? <Sun size={22} strokeWidth={1.5} /> : <Moon size={22} strokeWidth={1.5} />}
-          <span>{theme === 'dark' ? 'Giao diện sáng' : 'Giao diện tối'}</span>
-        </button>
-        <button
-          className="sidebar-toggle"
-          onClick={toggleSidebar}
-          aria-expanded={!collapsed}
-          aria-label={collapsed ? 'Mở rộng thanh bên' : 'Thu gọn thanh bên'}
-          title={`${collapsed ? 'Mở rộng' : 'Thu gọn'} (Ctrl+B)`}
-        >
-          {collapsed ? (
-            <PanelLeftOpen size={22} strokeWidth={1.5} />
-          ) : (
-            <PanelLeftClose size={22} strokeWidth={1.5} />
-          )}
-          <span>Thu gọn</span>
-        </button>
-        <button
-          className="device-button"
-          onClick={() => go('data')}
-          title={collapsed ? saveState : undefined}
-        >
-          <Laptop size={21} />
-          <span>{saveState}</span>
-          <ChevronRight size={15} />
-        </button>
+        <div className="sidebar-foot">
+          <button
+            className={section === 'account' ? 'account-button active' : 'account-button'}
+            onClick={() => go('account')}
+            aria-current={section === 'account' ? 'page' : undefined}
+            aria-label={
+              user
+                ? `Tài khoản ${user.displayName} (${roleLabel(user.role)})`
+                : 'Đăng nhập tài khoản Người học'
+            }
+            title={
+              collapsed
+                ? user
+                  ? `${user.displayName} (${roleLabel(user.role)})`
+                  : 'Đăng nhập · Người học'
+                : undefined
+            }
+          >
+            {user ? <UserCheck size={20} strokeWidth={1.6} /> : <LogIn size={20} strokeWidth={1.6} />}
+            <span className="account-button-text">
+              <strong>{user ? user.displayName : 'Đăng nhập'}</strong>
+              <small>{user ? roleLabel(user.role) : 'Vai trò: Người học'}</small>
+            </span>
+          </button>
+          <div className="sidebar-tools">
+            <button
+              className="device-button"
+              onClick={() => go('data')}
+              title={collapsed ? `Dữ liệu trên thiết bị: ${saveState}` : 'Sao lưu và cài đặt dữ liệu'}
+            >
+              <Laptop size={20} strokeWidth={1.6} aria-hidden="true" />
+              <span>{saveState}</span>
+            </button>
+            <button className="icon-button" onClick={toggleTheme} aria-label={themeLabel} title={themeLabel}>
+              {theme === 'dark' ? <Sun size={18} strokeWidth={1.7} /> : <Moon size={18} strokeWidth={1.7} />}
+            </button>
+            <button
+              className="icon-button rail-toggle"
+              onClick={toggleSidebar}
+              aria-expanded={!collapsed}
+              aria-label={collapsed ? 'Mở rộng thanh bên' : 'Thu gọn thanh bên'}
+              title={`${collapsed ? 'Mở rộng' : 'Thu gọn'} (Ctrl+B)`}
+            >
+              {collapsed ? (
+                <PanelLeftOpen size={18} strokeWidth={1.7} />
+              ) : (
+                <PanelLeftClose size={18} strokeWidth={1.7} />
+              )}
+            </button>
+          </div>
+        </div>
       </aside>
       <main id="main" tabIndex={-1}>
         {conflict && (
