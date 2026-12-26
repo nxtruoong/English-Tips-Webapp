@@ -1,4 +1,4 @@
-import { ArrowRight, GraduationCap } from 'lucide-react';
+import { ArrowRight } from 'lucide-react';
 import { scaleLabel, schools } from '../content/outcomes';
 
 // Thresholds come from the outcomes data so this note never disagrees with the outcomes page.
@@ -11,11 +11,10 @@ export const uitStandard = standard?.scores.map(s => ({ label: scaleLabel[s.scal
 export function UitNote() {
   if (!uitStandard.length) return null;
   return (
-    <section className="panel uit-note" aria-labelledby="uit-note-title">
-      <h2 id="uit-note-title">
-        <GraduationCap size={18} aria-hidden="true" />
-        Chuẩn đầu ra tiếng Anh UIT
-      </h2>
+    <section className="uit-note" aria-labelledby="uit-note-title">
+      <div className="panel-head">
+        <h2 id="uit-note-title">Chuẩn đầu ra tiếng Anh UIT</h2>
+      </div>
       <p>
         Hệ đại trà, khóa {standard?.cohort?.replace('+', '')} trở đi cần đạt mức tương đương{' '}
         {uitStandard.map((s, i) => (
