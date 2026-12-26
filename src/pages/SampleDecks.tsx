@@ -47,7 +47,7 @@ export function SampleDecks({
                 </ul>
               </details>
               <button
-                className={missing ? 'primary' : ''}
+                className={suits && missing ? 'primary' : ''}
                 disabled={!missing}
                 onClick={() => onAdd(deck.cards, deck.title)}
               >
