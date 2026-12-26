@@ -53,7 +53,7 @@ Students study on mobile and desktop. Vietnamese navigation and explanations sup
 
 ## Brand Commitments
 
-The owner rejected the campus-journal aesthetic. The replacement is a practical technical field-manual interface. Its colours are violet (primary, chosen by the owner) and gold (secondary highlight): deep violet navigation, white workspaces, violet actions, sparing gold highlights, clear sans-serif typography, direct interface copy, and useful study information. Avoid botanical decoration, literary styling, motivational slogans, and decorative code. Audience relevance comes through task clarity, not gender stereotypes. See `DESIGN.md` for implementation tokens. The product name is EngStudyMate.
+The owner rejected the campus-journal aesthetic. The replacement is a practical technical field-manual interface. Its look is minimalist: white and neutral-grey surfaces, a light navigation rail, and violet (chosen by the owner) kept for primary buttons, links, progress and the current selection. Gold appears only on the day-streak icon. Clear sans-serif typography, direct interface copy, and useful study information carry the rest. Avoid botanical decoration, literary styling, motivational slogans, and decorative code. Audience relevance comes through task clarity, not gender stereotypes. See `DESIGN.md` for implementation tokens. The product name is EngStudyMate.
 
 ## Evidence on Hand
 
